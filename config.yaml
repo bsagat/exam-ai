@@ -1,0 +1,11 @@
+provider: "gemini"
+model: "gemini-2.0-flash"
+base_url: "https://generativelanguage.googleapis.com/v1beta/models"
+
+batch_size: 5
+request_timeout_seconds: 60
+
+api_keys:
+  - "TOKEN_1"
+  - "TOKEN_2"
+  - "TOKEN_3"
