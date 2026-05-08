@@ -2,10 +2,9 @@ package ai
 
 import (
 	"encoding/json"
+	"exam-ai/internal/model"
 	"fmt"
 	"strings"
-
-	"exam-ai/internal/model"
 )
 
 type Processor struct {
