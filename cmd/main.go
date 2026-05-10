@@ -3,16 +3,25 @@ package main
 import (
 	"exam-ai/internal/ai"
 	"fmt"
+	"log"
+	"os"
 )
 
+func init() {
+	ai.DisciplineName = os.Getenv("dicsipline")
+	if ai.DisciplineName == "" {
+		log.Fatal("Discipline name is required")
+	}
+}
+
 func main() {
-	fmt.Println("started")
-	err := ai.ConvertJSONToPDF("answers.json", "output.pdf", "arial.ttf")
-	if err != nil {
+	if err := ai.ConvertJSONToPDFV2("answers.json", "output.pdf", "arial.ttf"); err != nil {
 		fmt.Println("Қате орын алды:", err)
 	} else {
 		fmt.Println("PDF сәтті жасалды!")
 	}
+
+	fmt.Println("Done. Saved to answers.json")
 }
 
 // func main() {
@@ -70,7 +79,7 @@ func main() {
 // 		log.Fatal(err)
 // 	}
 
-// 	err = ai.ConvertJSONToPDF("answers.json", "output.pdf", "arial.ttf")
+// 	err = ai.ConvertJSONToPDFV2("answers.json", "output.pdf", "arial.ttf")
 // 	if err != nil {
 // 		fmt.Println("Қате орын алды:", err)
 // 	} else {
